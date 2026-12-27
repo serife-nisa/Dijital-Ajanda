@@ -1,0 +1,12 @@
+/* Fidan alanı: renk temasından bağımsız, sabit renkler. Sınıfa .card verilmez. */
+.garden { background:linear-gradient(#a9dcff 0%, #e4f6ff 55%, #c9efb4 55%, #a5dc8c 100%); color:#1f3d2b; border-radius:16px; padding:18px 16px; text-align:center; }
+.garden h2 { margin:0; color:#1f3d2b; }
+.garden svg { display:block; width:100%; max-width:250px; margin:8px auto; }
+.garden-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0 12px; }
+.garden-stats p { border-radius:12px; padding:8px; color:#3b2a10; background:#ffe08a; }
+.garden-stats p + p { background:#ffc2d6; }
+.garden-stats strong { display:block; font-size:2rem; line-height:1.1; }
+.garden progress { width:100%; height:10px; accent-color:#2f8f46; color-scheme:light; }
+.nav button[data-tab="garden"] { color:#2f8f46; font-weight:600; }
+.nav button[data-tab="garden"][aria-current="page"] { background:#2f8f46; color:#fff; }
+:root[data-palette="dark"] .nav button[data-tab="garden"]:not([aria-current]) { color:#7ed492; }

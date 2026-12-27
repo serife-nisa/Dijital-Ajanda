@@ -1,0 +1,21 @@
+/* Ajanda görünümü. Renk temalarının hepsinde çalışır. */
+
+/* AJANDA: çizgili kağıt, kutu yok, el yazısı başlıklar */
+[data-design="kagit"] body { font-family:Lora, Georgia, serif;
+  background:var(--card) repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--border) 14%, transparent) 31px 32px); }
+[data-design="kagit"] :is(h1,h2,h3,.big) { font-family:Caveat, cursive; }
+[data-design="kagit"] h1 { font-size:2.4rem; line-height:1.1; }
+[data-design="kagit"] h2 { font-size:1.7rem; }
+[data-design="kagit"] h3 { font-size:1.3rem; }
+[data-design="kagit"] .big { font-size:2.2rem; }
+[data-design="kagit"] .card { background:transparent; color:var(--text); border:0; border-bottom:2px dashed var(--border); border-radius:0; padding:14px 2px 18px; }
+[data-design="kagit"] .hero h2 { display:inline-block; background:linear-gradient(transparent 55%, color-mix(in srgb, #f2c14e 55%, transparent) 55% 88%, transparent 88%); }
+[data-design="kagit"] .hero .btn.invert { background:var(--primary); color:var(--on-primary); }
+[data-design="kagit"] .hero input[type="checkbox"] { accent-color:var(--primary); }
+[data-design="kagit"] .hero :focus-visible { outline-color:var(--primary); }
+[data-design="kagit"] :is(.btn,input,select,textarea,.icon-btn) { border-radius:3px; }
+[data-design="kagit"] .habit { border-radius:45% 55% 50% 50% / 55% 45% 55% 45%; }
+[data-design="kagit"] .moods button { border-radius:50%; }
+[data-design="kagit"] .nav { gap:0; padding-top:0; background:var(--bg); }
+[data-design="kagit"] .nav button { border-radius:0 0 8px 8px; font-family:Caveat, cursive; font-size:.95rem; white-space:nowrap; }
+[data-design="kagit"] :is(.segments,.segments button,.segments span) { border-radius:4px; }

@@ -1,0 +1,75 @@
+.hero { background:var(--primary); color:var(--on-primary); border-color:var(--primary); }
+.hero input { color:var(--text); flex:1; width:auto; }
+.hero :focus-visible { outline-color:var(--on-primary); }
+.btn.invert { background:var(--on-primary); color:var(--primary); border-color:var(--on-primary); }
+.list { list-style:none; margin:10px 0 0; padding:0; }
+.list li { display:flex; align-items:center; gap:10px; padding:6px 0; }
+.list label { flex:1; display:flex; gap:10px; align-items:center; overflow-wrap:anywhere; min-width:0; }
+.list input[type="checkbox"] { width:18px; height:18px; flex:none; accent-color:var(--on-primary); }
+.list .done span { text-decoration:line-through; opacity:.7; }
+.list button { background:none; border:0; opacity:.7; }
+.moods { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; }
+.moods button { display:flex; flex-direction:column; align-items:center; gap:4px; background:transparent; border:1px solid transparent; border-radius:10px; padding:6px 0; color:var(--muted); font-size:.6rem; }
+.moods svg { width:24px; height:24px; }
+.moods button[aria-pressed="true"] { background:var(--primary); color:var(--on-primary); }
+
+.health-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.health progress { width:100%; height:8px; accent-color:var(--primary); margin-bottom:12px; }
+.habits { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.habits > * { grid-column:span 2; }
+.habits > :nth-child(n+4) { grid-column:span 3; }
+
+.habit { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:82px; padding:8px 4px; background:transparent; border:1.5px dashed var(--border); border-radius:14px; font-size:.75rem; line-height:1.25; text-align:center; }
+.habit[aria-pressed="true"], .habit.on { background:var(--primary); color:var(--on-primary); border-style:solid; border-color:var(--primary); }
+.water div { display:flex; gap:6px; }
+.water div button { width:30px; height:30px; border-radius:50%; border:1px solid currentColor; background:none; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tile { display:flex; flex-direction:column; gap:8px; padding:14px; }
+.big { font-size:1.6rem; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.tile input { padding:6px; }
+.game-card { display:flex; justify-content:space-between; align-items:center; text-align:left; width:100%; }
+dialog { width:min(360px, calc(100% - 32px)); background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:16px; padding:16px; }
+dialog::backdrop { background:rgba(0,0,0,.5); }
+.board { display:grid; grid-template-columns:repeat(4,1fr); margin:12px 0; border:2px solid var(--text); }
+.cell { aspect-ratio:1; border:1px solid var(--border); background:var(--card); font-size:1.4rem; padding:0; }
+.cell:nth-child(4n+2) { border-right:2px solid var(--text); }
+.cell:nth-child(n+5):nth-child(-n+8) { border-bottom:2px solid var(--text); }
+.cell.given { background:var(--bg); font-weight:700; }
+.cell.selected { box-shadow:inset 0 0 0 3px var(--primary); }
+.cell.wrong { background:#c0392b; color:#fff; text-decoration:underline; }
+.numpad { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:12px; }
+.numpad .btn { padding:10px 0; }
+.why-label { display:block; margin:12px 0 6px; font-weight:600; }
+.wide { grid-column:1 / -1; }
+#work-total { margin-bottom:8px; }
+#work-toggle { width:100%; }
+.work-form { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+select { width:100%; font:inherit; font-size:16px; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px; }
+dt { font-weight:600; margin-top:12px; }
+dd { margin:2px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.segments.three { grid-template-columns:repeat(3,1fr); }
+.file-btn { position:relative; display:block; text-align:center; cursor:pointer; }
+.file-btn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.file-btn:focus-within { outline:2px solid var(--primary); }
+
+/* Takvim */
+.cal-head { display:flex; align-items:center; gap:6px; }
+.cal-head h2 { margin:0; flex:1; text-align:center; }
+.cal-arrow { background:none; border:0; font-size:1.3rem; padding:0 8px; }
+.cal-week, .cal-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); justify-items:center; }
+.cal-week { color:var(--muted); font-size:.7rem; margin:4px 0; }
+.cal-days button { width:32px; height:32px; padding:0; margin:1px 0; background:none; border:2px solid transparent; border-radius:50%; font-size:.85rem; }
+.cal-days .today { background:var(--primary); color:var(--on-primary); font-weight:600; }
+.cal-days .has-plan { border-color:#d62f2f; }
+.cal-days .selected { box-shadow:0 0 0 2px var(--text); }
+#cal-editor { margin-top:10px; }
+.upcoming { list-style:none; margin:8px 0 0; padding:0; font-size:.85rem; }
+.upcoming li { display:flex; gap:8px; padding:3px 0; overflow-wrap:anywhere; }
+.upcoming strong { color:#c62828; white-space:nowrap; }
+:root[data-palette="dark"] .upcoming strong { color:#ff8a80; }
+
+/* Geçmiş günler tablosu */
+.table-wrap { overflow-x:auto; }
+.history { border-collapse:collapse; font-size:.8rem; white-space:nowrap; }
+.history th, .history td { border:1px solid var(--border); padding:6px 8px; text-align:center; }
+.history th:first-child, .history td:first-child { position:sticky; left:0; background:var(--card); }

@@ -1,5 +1,5 @@
 // Çevrimdışı destek: önce internetten al, bağlantı yoksa kopyayı kullan.
-const CACHE = 'ajandam-v7';
+const CACHE = 'ajandam-v9';
 const FILES = [
   './',
   'index.html',
@@ -18,6 +18,8 @@ const FILES = [
   'js/budget/categories.js',
   'js/budget/chart.js',
   'js/greeting.js',
+  'js/i18n.js',
+  'js/journal/questions-en.js',
   'js/garden/garden.js',
   'js/home/archive.js',
   'js/home/calendar.js',

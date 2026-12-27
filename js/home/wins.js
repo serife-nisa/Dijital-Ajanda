@@ -1,4 +1,4 @@
-// "Küçük Adımlar" listesi
+// "Bugün yapılacaklar" listesi
 const Wins = (() => {
   const form = document.getElementById('win-form');
   const input = document.getElementById('win-input');
@@ -19,7 +19,7 @@ const Wins = (() => {
       label.className = win.done ? 'done' : '';
       label.append(box, text);
       remove.textContent = '✕';
-      remove.setAttribute('aria-label', 'Sil');
+      remove.setAttribute('aria-label', t('Sil'));
       remove.onclick = () => { wins.splice(i, 1); Store.save(); render(); };
       li.append(label, remove);
       return li;

@@ -1,7 +1,7 @@
 // Tüm veriler localStorage içinde tek bir nesnede tutulur.
 const Store = (() => {
   const KEY = 'ajandam.v1';
-  const empty = { theme: 'navy', days: {}, budget: [], books: [], shows: [], wallpaper: 'brick', answers: {}, questionIndex: 0, workStart: null, week: {}, month: {}, vision: [], wishes: [], events: {} };
+  const empty = { theme: 'navy', autoNight: true, lang: 'tr', name: '', days: {}, budget: [], books: [], shows: [], wallpaper: 'brick', answers: {}, questionIndex: 0, workStart: null, week: {}, month: {}, vision: [], wishes: [], events: {} };
   let data = { ...empty };
   try { data = { ...empty, ...JSON.parse(localStorage.getItem(KEY)) }; } catch (e) { /* kayıt yok veya bozuk */ }
 

@@ -33,7 +33,7 @@ const Budget = (() => {
   function renderCategories() {
     const type = formType();
     const legend = document.createElement('legend');
-    legend.textContent = type === 'expense' ? 'Ne için harcadın?' : 'Gelir nereden geldi?';
+    legend.textContent = t(type === 'expense' ? 'Ne için harcadın?' : 'Gelir nereden geldi?');
     $('categories').replaceChildren(legend, ...CATEGORIES[type].map((c) => {
       const label = document.createElement('label');
       const input = document.createElement('input');
@@ -42,11 +42,11 @@ const Budget = (() => {
       input.name = 'category';
       input.value = c.id;
       input.required = true;
-      span.textContent = c.name;
+      span.textContent = t(c.name);
       label.append(input, span);
       return label;
     }));
-    $('money-note').placeholder = type === 'expense' ? 'Ne aldın? (isteğe bağlı)' : 'Açıklama (isteğe bağlı)';
+    $('money-note').placeholder = t(type === 'expense' ? 'Ne aldın? (isteğe bağlı)' : 'Açıklama (isteğe bağlı)');
   }
 
   function render() {
@@ -57,25 +57,25 @@ const Budget = (() => {
     const shown = range === 'month' ? thisMonth : all;
 
     $('balance').textContent = money(total(all, 'income') - total(all, 'expense'));
-    $('month-summary').textContent = `Bu ay: +${money(total(thisMonth, 'income'))} gelir · −${money(total(thisMonth, 'expense'))} gider`;
+    $('month-summary').textContent = t('Bu ay: +{i} gelir · −{e} gider', { i: money(total(thisMonth, 'income')), e: money(total(thisMonth, 'expense')) });
 
     const spent = total(shown, 'expense');
     const slices = CATEGORIES.expense
-      .map((c) => ({ ...c, value: total(shown.filter((x) => x.type === 'expense' && x.category === c.id), 'expense') }))
+      .map((c) => ({ ...c, name: t(c.name), value: total(shown.filter((x) => x.type === 'expense' && x.category === c.id), 'expense') }))
       .filter((c) => c.value > 0);
     Chart.donut($('chart'), slices, money);
 
     const ranked = [...slices].sort((a, b) => b.value - a.value);
-    const percent = (v) => `%${Math.round((v / spent) * 100)}`;
+    const percent = (v) => I18N.percent(Math.round((v / spent) * 100));
     $('top-category').textContent = ranked.length
-      ? `En çok harcadığın: ${ranked[0].name} (${percent(ranked[0].value)})` : 'Henüz harcama yok.';
+      ? t('En çok harcadığın: {n} ({p})', { n: ranked[0].name, p: percent(ranked[0].value) }) : t('Henüz harcama yok.');
     $('legend').replaceChildren(...ranked.map((c) => row(c.color, c.name, percent(c.value), money(c.value))));
 
     const sorted = [...shown].sort((a, b) => b.date.localeCompare(a.date));
     $('entries').replaceChildren(...sorted.map((item) => {
       const c = find(item.type, item.category);
-      const date = new Date(`${item.date}T12:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
-      const li = row(c.color ?? 'var(--primary)', c.name, [item.note, date].filter(Boolean).join(' · '),
+      const date = new Date(`${item.date}T12:00`).toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long' });
+      const li = row(c.color ?? 'var(--primary)', t(c.name), [item.note, date].filter(Boolean).join(' · '),
         `${item.type === 'income' ? '+' : '−'}${money(item.amount)}`);
       li.append(Images.deleteButton(() => {
         all.splice(all.indexOf(item), 1);
@@ -84,7 +84,7 @@ const Budget = (() => {
       }));
       return li;
     }));
-    if (!sorted.length) $('entries').textContent = 'Henüz kayıt yok.';
+    if (!sorted.length) $('entries').textContent = t('Henüz kayıt yok.');
   }
 
   // Bütçe sekmesini ve Ana Sayfa kutusunu birlikte yeniler.

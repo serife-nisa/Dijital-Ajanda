@@ -1,12 +1,20 @@
 /* Fidan alanı: renk temasından bağımsız, sabit renkler. Sınıfa .card verilmez. */
-.garden { background:linear-gradient(#a9dcff 0%, #e4f6ff 55%, #c9efb4 55%, #a5dc8c 100%); color:#1f3d2b; border-radius:16px; padding:18px 16px; text-align:center; }
-.garden h2 { margin:0; color:#1f3d2b; }
-.garden svg { display:block; width:100%; max-width:250px; margin:8px auto; }
-.garden-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0 12px; }
-.garden-stats p { border-radius:12px; padding:8px; color:#3b2a10; background:#ffe08a; }
+.garden { background:linear-gradient(#9fd6ff 0, #e8f7ff 300px, #c6efaf 300px, #9fd98a 100%); color:#1f3d2b; border-radius:24px; padding:18px 14px; text-align:center; }
+.garden.night { background:linear-gradient(#141b45 0, #3b3f7a 300px, #2f6b4a 300px, #244f39 100%); color:#fff; }
+.garden h2 { margin:0; color:inherit; }
+.garden svg { display:block; width:100%; max-width:290px; margin:6px auto; }
+.garden-panel { background:#fff; color:#1f3d2b; border-radius:16px; padding:12px; margin-top:12px; text-align:left; }
+.garden-row { display:flex; justify-content:space-between; gap:8px; font-weight:600; font-size:.85rem; margin-bottom:8px; }
+.garden-cells { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; }
+.garden-cells span { height:18px; border-radius:6px; background:#e7eee2; font-size:.7rem; line-height:18px; text-align:center; }
+.garden-cells span.on { background:linear-gradient(#7fd66a, #35a352); }
+.garden-week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; font-size:.7rem; }
+.garden-week span { display:grid; place-items:center; width:30px; height:30px; margin:0 auto 4px; border-radius:50%; border:2px dashed #b9d5c2; }
+.garden-week span.on { background:#cdeaff; border:2px solid #4aa8e8; }
+.garden-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.garden-stats p { display:flex; justify-content:center; align-items:baseline; gap:6px; margin:0; border-radius:12px; padding:6px; font-size:.8rem; color:#3b2a10; background:#ffe08a; }
 .garden-stats p + p { background:#ffc2d6; }
-.garden-stats strong { display:block; font-size:2rem; line-height:1.1; }
-.garden progress { width:100%; height:10px; accent-color:#2f8f46; color-scheme:light; }
+.garden-stats strong { font-size:1.1rem; }
 .nav button[data-tab="garden"] { color:#2f8f46; font-weight:600; }
 .nav button[data-tab="garden"][aria-current="page"] { background:#2f8f46; color:#fff; }
 :root[data-palette="dark"] .nav button[data-tab="garden"]:not([aria-current]) { color:#7ed492; }

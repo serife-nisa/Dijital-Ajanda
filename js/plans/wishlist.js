@@ -13,11 +13,11 @@ const Wishlist = (() => {
       name.textContent = item.text;
       const info = document.createElement('p');
       info.className = 'muted';
-      info.textContent = [item.kind === 'need' ? 'İhtiyaç' : 'Heves',
-        item.price ? `${item.price.toLocaleString('tr-TR')} ₺` : ''].filter(Boolean).join(' · ');
+      info.textContent = [t(item.kind === 'need' ? 'İhtiyaç' : 'Heves'),
+        item.price ? `${item.price.toLocaleString(I18N.locale)} ₺` : ''].filter(Boolean).join(' · ');
       const done = document.createElement('button');
       done.className = 'link';
-      done.textContent = item.done ? '✓ Aldım' : 'Aldım mı?';
+      done.textContent = t(item.done ? '✓ Aldım' : 'Aldım mı?');
       done.onclick = () => { item.done = !item.done; Store.save(); render(); };
       const remove = Images.deleteButton(() => {
         Store.data.wishes.splice(i, 1);

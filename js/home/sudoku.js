@@ -43,13 +43,14 @@ const Sudoku = (() => {
       const wrong = v && v !== solution[i];
       if (wrong) b.classList.add('wrong');
       b.textContent = v || '';
-      b.setAttribute('aria-label', `Satır ${Math.floor(i / 4) + 1}, sütun ${(i % 4) + 1}: ${v || 'boş'}${wrong ? ', yanlış' : ''}`);
+      b.setAttribute('aria-label', `${t('Satır {r}, sütun {c}', { r: Math.floor(i / 4) + 1, c: (i % 4) + 1 })}: ${v || t('boş')}${wrong ? `, ${t('yanlış')}` : ''}`);
       b.onclick = () => { if (!given[i]) { selected = i; render(); } };
       return b;
     }));
     const solved = cells.every((v, i) => v === solution[i]);
     const mistake = cells.some((v, i) => v && v !== solution[i]);
-    $('game-status').textContent = solved ? 'Tebrikler, çözdün!' : mistake ? 'Kırmızı kare yanlış, tekrar dene' : `Bulmaca ${index + 1}/${PUZZLES.length} · Bir kare seç, sayıya dokun`;
+    $('game-status').textContent = solved ? t('Tebrikler, çözdün!') : mistake ? t('Kırmızı kare yanlış, tekrar dene')
+      : t('Bulmaca {n} · Bir kare seç, sayıya dokun', { n: `${index + 1}/${PUZZLES.length}` });
   }
 
   function load(i) {
@@ -70,7 +71,7 @@ const Sudoku = (() => {
     [1, 2, 3, 4, 0].forEach((n) => {
       const b = document.createElement('button');
       b.className = 'btn ghost';
-      b.textContent = n || 'Sil';
+      b.textContent = n || t('Sil');
       b.onclick = () => put(n);
       $('numpad').append(b);
     });

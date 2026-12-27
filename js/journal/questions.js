@@ -2,22 +2,24 @@
 const Questions = (() => {
   const $ = (id) => document.getElementById(id);
 
+  // Ekranda gösterilen metin; cevaplar her dilde Türkçe soru anahtarıyla saklanır.
+  const shown = (i) => (I18N.en ? QUESTIONS_EN[i] : QUESTIONS[i]);
   const index = () => (Store.data.questionIndex + QUESTIONS.length) % QUESTIONS.length;
 
   function renderSaved() {
     const saved = QUESTIONS.map((q, i) => ({ ...q, i, answer: Store.data.answers[q.text] }))
       .filter((q) => q.answer)
       .sort((a, b) => b.answer.date.localeCompare(a.answer.date));
-    $('question-count').textContent = `${saved.length} / ${QUESTIONS.length} soru cevaplandı`;
+    $('question-count').textContent = t('{a} / {b} soru cevaplandı', { a: saved.length, b: QUESTIONS.length });
     $('answers').replaceChildren(...saved.map((q) => {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       const text = document.createElement('p');
       const edit = document.createElement('button');
-      summary.textContent = q.text;
+      summary.textContent = shown(q.i).text;
       text.textContent = q.answer.text;
       edit.className = 'link';
-      edit.textContent = 'Düzenle';
+      edit.textContent = t('Düzenle');
       edit.onclick = () => { go(q.i); $('answer').focus(); };
       details.append(summary, text, edit);
       return details;
@@ -26,8 +28,8 @@ const Questions = (() => {
 
   function render() {
     const q = QUESTIONS[index()];
-    $('question-category').textContent = q.category;
-    $('question-text').textContent = q.text;
+    $('question-category').textContent = shown(index()).category;
+    $('question-text').textContent = shown(index()).text;
     $('answer').value = Store.data.answers[q.text]?.text ?? '';
     renderSaved();
   }

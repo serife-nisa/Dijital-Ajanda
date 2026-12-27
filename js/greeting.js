@@ -49,13 +49,39 @@ const Greeting = (() => {
     ]],
   ];
 
+  // PERIODS ile aynı sırada İngilizce notlar
+  const NOTES_EN = [
+    ["Can't sleep?", 'Is your mind full?', 'Work not finished?', 'Something going round in your head?', 'What has you thinking at this hour?',
+      'Is the night quiet in a good way, or a heavy one?', 'Would writing it down help?', 'Busy with something that can wait until tomorrow?',
+      'Was the day not long enough?', 'How is it, being alone with yourself?', 'If you are here, something may have piled up.'],
+    ['How did you wake up?', 'What is the first thing on your mind today?', 'Early hours have their own charm.', 'How about starting with a glass of water?',
+      'What do you expect from yourself today?', 'You can start without rushing.', 'If only one thing got done today, which one?',
+      'Do you remember anything from your dream?', 'Did you find time for breakfast?', 'What is good about your morning?', 'New day, clean page.'],
+    ['Can you get the hardest task done now?', 'How is your day going?', 'Are you able to focus?', 'A small step is still progress.',
+      'Do not skip your water.', 'Which item on your list really matters today?', 'About to put something off?', 'Relax your shoulders.',
+      'Where are you with what you started?', 'Not everything has to finish at once.', 'What do you need right now?'],
+    ['Did you get a lunch break?', 'How is your energy?', 'Some fresh air might help.', 'Did something make you laugh today?',
+      'If you are tired, you have earned a short break.', 'Do the remaining tasks feel huge?', 'Have you written down what you did so far?',
+      'A tea or coffee break?', 'What is next?', 'How are you treating yourself today?', 'What is left can be done tomorrow.'],
+    ['How was your day?', 'What stayed with you from today?', 'Do you have time for yourself?', 'What did you do well today?',
+      'Could you switch off from work and study?', 'Would it feel good to check in with someone?', 'Pick something calm for the evening.',
+      'What tired you out?', 'A page of a book or an episode?', 'Go easy on yourself about what you did not do.', 'One word for today: what would it be?'],
+    ['What is inside you as the day closes?', 'Is your mind still working?', 'Note what is on your mind for tomorrow, then let it go.',
+      'What did you think about most today?', 'Fancy a little break from the screen?', 'Is there something you want to tell yourself?',
+      'Unfinished work will still be there tomorrow.', 'Was there something you were grateful for today?', 'Tired, or just distracted?',
+      'Is there a conversation still on your mind?', 'How would you like to rest tonight?'],
+  ];
+
   function render() {
     const now = new Date();
     const h = now.getHours();
     const weekday = (now.getDay() + 6) % 7; // 0 = pazartesi
-    const [start, end, notes] = PERIODS.find(([s, e]) => h >= s && h < e);
+    const period = PERIODS.findIndex(([s, e]) => h >= s && h < e);
+    const [start, end] = PERIODS[period];
+    const notes = I18N.en ? NOTES_EN[period] : PERIODS[period][2];
     const title = h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : h < 22 ? 'İyi akşamlar' : 'İyi geceler';
-    document.getElementById('greeting').textContent = title;
+    const name = Store.data.name.trim();
+    document.getElementById('greeting').textContent = name ? `${t(title)}, ${name}` : t(title);
     document.getElementById('greeting-note').textContent = notes[(weekday * (end - start) + h - start) % notes.length];
   }
 

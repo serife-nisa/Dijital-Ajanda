@@ -16,6 +16,11 @@
   --bg:#FAF6E8; --card:#FEFCF4; --primary:#827147; --on-primary:#FFFDF6;
   --text:#554B33; --muted:#766C52; --border:#EAE0BF; color-scheme:light;
 }
+/* Toz pembe */
+:root[data-palette="pink"] {
+  --bg:#F7ECEC; --card:#FDF8F7; --primary:#94606A; --on-primary:#FFF9F8;
+  --text:#573940; --muted:#7D5F65; --border:#EAD3D4; color-scheme:light;
+}
 :root[data-palette="dark"] {
   --bg:#12151C; --card:#1B1F29; --primary:#C9D3EA; --on-primary:#12151C;
   --text:#ECEEF3; --muted:#A0A7B8; --border:#313746; color-scheme:dark;

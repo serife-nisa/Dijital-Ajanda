@@ -1,7 +1,7 @@
 // Tüm kayıtları ve görselleri tek bir dosyaya yedekler, geri yükler.
 const Backup = (() => {
   const $ = (id) => document.getElementById(id);
-  const status = (text) => ($('backup-status').textContent = text);
+  const status = (text) => ($('backup-status').textContent = t(text));
 
   // Claude içinde indirme izni gerekir; normal web sitesinde bağlantı yeterlidir.
   async function download(filename, text) {

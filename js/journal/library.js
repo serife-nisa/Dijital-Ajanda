@@ -45,7 +45,7 @@ const Library = (() => {
     if (!shows.length) {
       const empty = document.createElement('p');
       empty.className = 'wall-empty';
-      empty.textContent = 'Duvarın boş. İlk afişini as.';
+      empty.textContent = t('Duvarın boş. İlk afişini as.');
       $('wall').append(empty);
     }
   }
@@ -62,10 +62,10 @@ const Library = (() => {
     $('item-title').textContent = item.title;
     $('item-status-box').hidden = !isBook;
     $('item-latest').hidden = isBook;
-    $('item-latest').textContent = 'Son izlediğim bu';
+    $('item-latest').textContent = t('Son izlediğim bu');
     if (isBook) $('item-status').value = item.status;
     $('item-note').value = item.note;
-    $('item-note').placeholder = isBook ? 'Nasıl buldun? Sende ne bıraktı?' : 'Nasıl buldun?';
+    $('item-note').placeholder = t(isBook ? 'Nasıl buldun? Sende ne bıraktı?' : 'Nasıl buldun?');
     $('item-image').value = '';
     $('item-error').textContent = '';
     $('item-delete').replaceChildren(Images.deleteButton(() => {
@@ -106,7 +106,7 @@ const Library = (() => {
       open.item.updated = Date.now();
       Store.save();
       render();
-      $('item-latest').textContent = '✓ Ana ekranda';
+      $('item-latest').textContent = t('✓ Ana ekranda');
     };
     $('item-image').onchange = async (e) => {
       const { item } = open;
@@ -119,7 +119,7 @@ const Library = (() => {
         if (old) Images.remove(old).catch(() => {});
         render();
       } catch (err) {
-        $('item-error').textContent = 'Görsel kaydedilemedi. JPG veya PNG dene.';
+        $('item-error').textContent = t('Görsel kaydedilemedi. JPG veya PNG dene.');
       }
     };
 

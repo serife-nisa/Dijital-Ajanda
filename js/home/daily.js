@@ -26,7 +26,7 @@ const Daily = (() => {
     const day = Store.today();
     moodBox.replaceChildren(...MOODS.map(([id, label, face]) => {
       const b = document.createElement('button');
-      b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9.5h.01M15 9.5h.01${face}"/></svg><span>${label}</span>`;
+      b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9.5h.01M15 9.5h.01${face}"/></svg><span>${t(label)}</span>`;
       b.setAttribute('aria-pressed', day.mood === id);
       b.onclick = () => { Store.today().mood = id; Store.save(); renderMoods(); };
       return b;
@@ -40,7 +40,7 @@ const Daily = (() => {
     const tiles = HABITS.map(([key, label, path]) => {
       const b = document.createElement('button');
       b.className = 'habit';
-      b.innerHTML = `${icon(path)}<span>${label}</span>`;
+      b.innerHTML = `${icon(path)}<span>${t(label)}</span>`;
       b.setAttribute('aria-pressed', day[key]);
       b.onclick = () => { Store.today()[key] = !Store.today()[key]; Store.save(); renderRoutines(); };
       return b;
@@ -48,18 +48,18 @@ const Daily = (() => {
 
     const water = document.createElement('div');
     water.className = day.water ? 'habit water on' : 'habit water';
-    water.innerHTML = `<span>Su: <strong>${day.water}</strong> bardak</span><div></div>`;
+    water.innerHTML = `<span>${t('Su: <b> bardak').replace('<b>', `<strong>${day.water}</strong>`)}</span><div></div>`;
     for (const [sign, n, name] of [['−', -1, 'Su azalt'], ['+', 1, 'Su ekle']]) {
       const b = document.createElement('button');
       b.textContent = sign;
-      b.setAttribute('aria-label', name);
+      b.setAttribute('aria-label', t(name));
       b.onclick = addWater(n);
       water.lastElementChild.append(b);
     }
     routines.replaceChildren(...tiles, water);
 
     const done = HABITS.filter(([key]) => day[key]).length + (day.water > 0 ? 1 : 0);
-    document.getElementById('health-count').textContent = done === 5 ? 'Hepsi tamam!' : `${done} / 5`;
+    document.getElementById('health-count').textContent = done === 5 ? t('Hepsi tamam!') : `${done} / 5`;
     document.getElementById('health-progress').value = done;
   }
 

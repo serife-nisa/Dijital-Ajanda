@@ -16,7 +16,7 @@ const Vision = (() => {
       caption.textContent = item.text;
       const done = document.createElement('button');
       done.className = 'link';
-      done.textContent = item.done ? '✓ Başardım' : 'Başardım mı?';
+      done.textContent = t(item.done ? '✓ Başardım' : 'Başardım mı?');
       done.onclick = () => { item.done = !item.done; Store.save(); render(); };
       const remove = Images.deleteButton(() => {
         Store.data.vision.splice(Store.data.vision.indexOf(item), 1);

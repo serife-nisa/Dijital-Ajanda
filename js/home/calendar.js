@@ -8,7 +8,7 @@ const Calendar = (() => {
 
   function noon(date) { const d = new Date(date); d.setHours(12, 0, 0, 0); return d; }
   const fromKey = (key) => new Date(`${key}T12:00`);
-  const format = (date, options) => date.toLocaleDateString('tr-TR', options);
+  const format = (date, options) => date.toLocaleDateString(I18N.locale, options);
   const plans = (key) => Store.data.events[key] ?? [];
 
   function visibleDays() {
@@ -26,7 +26,7 @@ const Calendar = (() => {
 
   function renderDays() {
     $('cal-title').textContent = format(cursor, { month: 'long', year: 'numeric' });
-    $('cal-mode').textContent = month ? 'Haftayı göster' : 'Ayı göster';
+    $('cal-mode').textContent = t(month ? 'Haftayı göster' : 'Ayı göster');
     $('cal-days').replaceChildren(...visibleDays().map((date) => {
       if (!date) return document.createElement('span');
       const key = Store.todayKey(date);
@@ -35,7 +35,7 @@ const Calendar = (() => {
       b.classList.toggle('today', key === Store.todayKey());
       b.classList.toggle('has-plan', plans(key).length > 0);
       b.classList.toggle('selected', key === selected);
-      b.setAttribute('aria-label', format(date, { day: 'numeric', month: 'long' }) + (plans(key).length ? ', plan var' : ''));
+      b.setAttribute('aria-label', format(date, { day: 'numeric', month: 'long' }) + (plans(key).length ? `, ${t('plan var')}` : ''));
       b.onclick = () => { selected = selected === key ? null : key; render(); };
       return b;
     }));
@@ -52,7 +52,7 @@ const Calendar = (() => {
       span.className = 'grow';
       span.textContent = text;
       remove.textContent = '✕';
-      remove.setAttribute('aria-label', 'Planı sil');
+      remove.setAttribute('aria-label', t('Planı sil'));
       remove.onclick = () => {
         Store.data.events[selected].splice(i, 1);
         if (!Store.data.events[selected].length) delete Store.data.events[selected];

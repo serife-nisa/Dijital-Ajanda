@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#1B2A4A">
-<meta name="claude:search" content="Ajandam is a mobile-first Turkish daily planner. A calendar, to-dos, mood and healthy habits, work or study hours and a history table and play a 4x4 mini sudoku, with four color themes.">
+<meta name="claude:search" content="Ajandam is a mobile-first daily planner in Turkish or English. It has a calendar, to-dos, mood and healthy habits, work time, budget, plans, a book and film shelf, a journal and a plant that grows each active day. It looks like a paper notebook with several color themes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/themes.css">
 <link rel="stylesheet" href="css/base.css">
@@ -121,7 +121,7 @@
         <button data-view="week" aria-pressed="true">Hafta</button>
         <button data-view="month" aria-pressed="false">Ay</button>
         <button data-view="vision" aria-pressed="false">Vision</button>
-        <button data-view="wish" aria-pressed="false">İstekler</button>
+        <button data-view="wish" aria-pressed="false">Wishlist</button>
         <button data-view="budget" aria-pressed="false">Bütçe</button>
       </div>
 
@@ -139,6 +139,7 @@
       </div>
 
       <div data-panel="wish" class="tab" hidden>
+        <div class="period"><span></span><h2 class="hand">My Wishlist</h2><span></span></div>
         <form id="wish-form" class="card stack">
           <input id="wish-text" maxlength="80" placeholder="Ne almak istiyorsun?" aria-label="İstek" required>
           <div class="row nowrap">
@@ -260,15 +261,32 @@
         <h2 id="garden-title"></h2>
         <p id="garden-note"></p>
         <div id="garden-plant"></div>
+        <div class="garden-panel">
+          <div class="garden-row"><span>30 günlük yolculuk</span><strong id="garden-count"></strong></div>
+          <div id="garden-cells" class="garden-cells" aria-hidden="true"></div>
+        </div>
+        <div class="garden-panel">
+          <div class="garden-row"><span>Bu hafta</span></div>
+          <div id="garden-week" class="garden-week"></div>
+        </div>
         <div class="garden-stats">
           <p><strong id="garden-streak"></strong>gün seri</p>
           <p><strong id="garden-days"></strong>toplam gün</p>
         </div>
-        <progress id="garden-progress" aria-label="Sonraki büyümeye ilerleme"></progress>
-        <p id="garden-next"></p>
       </article>
     </section>
     <section id="tab-settings" class="tab" hidden>
+      <article class="card stack">
+        <h2><label for="user-name">Adın</label></h2>
+        <input id="user-name" maxlength="20" placeholder="Sana nasıl seslenelim?" autocomplete="given-name">
+      </article>
+      <article class="card stack">
+        <h2>Dil / Language</h2>
+        <div id="languages" class="segments two">
+          <button data-lang="tr">Türkçe</button>
+          <button data-lang="en">English</button>
+        </div>
+      </article>
       <article class="card">
         <h2>Geçmiş günler</h2>
         <p id="history-empty" class="muted">Henüz kayıt yok.</p>
@@ -330,6 +348,7 @@
 </dialog>
 
 <script src="js/store.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/greeting.js"></script>
 <script src="js/images.js"></script>
@@ -347,6 +366,7 @@
 <script src="js/budget/chart.js"></script>
 <script src="js/budget/budget.js"></script>
 <script src="js/journal/questions-data.js"></script>
+<script src="js/journal/questions-en.js"></script>
 <script src="js/journal/questions.js"></script>
 <script src="js/journal/diary.js"></script>
 <script src="js/journal/library.js"></script>

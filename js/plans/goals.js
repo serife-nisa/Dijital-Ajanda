@@ -5,7 +5,7 @@ const Goals = (() => {
   function period(type) {
     const d = new Date();
     d.setHours(12, 0, 0, 0);
-    const short = (x) => x.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+    const short = (x) => x.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long' });
     if (type === 'week') {
       d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + offsets.week * 7); // pazartesi
       const end = new Date(d);
@@ -14,16 +14,16 @@ const Goals = (() => {
     }
     d.setDate(1);
     d.setMonth(d.getMonth() + offsets.month);
-    return { key: Store.todayKey(d).slice(0, 7), title: d.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }) };
+    return { key: Store.todayKey(d).slice(0, 7), title: d.toLocaleDateString(I18N.locale, { month: 'long', year: 'numeric' }) };
   }
 
   function build(type, name, placeholder) {
     const panel = document.querySelector(`[data-panel="${type}"]`);
     panel.innerHTML = `
       <p class="muted">${name}</p>
-      <div class="period"><button class="icon-btn" data-step="-1" aria-label="Önceki">‹</button><h2 class="hand"></h2><button class="icon-btn" data-step="1" aria-label="Sonraki">›</button></div>
+      <div class="period"><button class="icon-btn" data-step="-1" aria-label="${t('Önceki')}">‹</button><h2 class="hand"></h2><button class="icon-btn" data-step="1" aria-label="${t('Sonraki')}">›</button></div>
       <ul class="lines"></ul>
-      <form class="row nowrap"><input maxlength="120" placeholder="${placeholder}" aria-label="${placeholder}"><button class="btn small">Ekle</button></form>`;
+      <form class="row nowrap"><input maxlength="120" placeholder="${placeholder}" aria-label="${placeholder}"><button class="btn small">${t('Ekle')}</button></form>`;
     const list = panel.querySelector('ul');
     const form = panel.querySelector('form');
 
@@ -63,8 +63,8 @@ const Goals = (() => {
   }
 
   function init() {
-    build('week', 'Haftalık planım', 'Bu hafta ne yapacaksın?');
-    build('month', 'Aylık hedeflerim', 'Bu ayki hedefin');
+    build('week', t('Haftalık planım'), t('Bu hafta ne yapacaksın?'));
+    build('month', t('Aylık hedeflerim'), t('Bu ayki hedefin'));
 
     // Planlar içindeki alt sekmeler
     const tabs = document.getElementById('plan-tabs');

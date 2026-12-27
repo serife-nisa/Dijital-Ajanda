@@ -62,11 +62,11 @@ const Images = (() => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'link';
-    b.textContent = 'Sil';
+    b.textContent = t('Sil');
     b.onclick = () => {
-      if (b.textContent === 'Sil') {
-        b.textContent = 'Emin misin?';
-        setTimeout(() => (b.textContent = 'Sil'), 3000);
+      if (b.textContent === t('Sil')) {
+        b.textContent = t('Emin misin?');
+        setTimeout(() => (b.textContent = t('Sil')), 3000);
       } else onConfirm();
     };
     return b;
@@ -85,7 +85,7 @@ const Images = (() => {
         onSave(file ? await add(file) : null);
         form.reset();
       } catch (err) {
-        error.textContent = 'Görsel kaydedilemedi. JPG veya PNG dene ya da görselsiz ekle.';
+        error.textContent = t('Görsel kaydedilemedi. JPG veya PNG dene ya da görselsiz ekle.');
       }
       button.disabled = false;
     };

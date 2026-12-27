@@ -1,18 +1,18 @@
 // Geçmiş günler: Ayarlar'da tablo, tarihe dokununca ayrıntı.
 const Archive = (() => {
   const $ = (id) => document.getElementById(id);
-  const format = (key, options) => new Date(`${key}T12:00`).toLocaleDateString('tr-TR', options);
+  const format = (key, options) => new Date(`${key}T12:00`).toLocaleDateString(I18N.locale, options);
   const hasData = (d) => d.mood || d.wins.length || d.work || d.diary || d.water || d.lemon || d.fruit || d.stretch || d.walk;
-  const moodName = (d) => Daily.MOODS.find(([id]) => id === d.mood)?.[1] ?? '—';
+  const moodName = (d) => t(Daily.MOODS.find(([id]) => id === d.mood)?.[1] ?? '—');
   const mark = (done) => (done ? '✓' : '–');
 
   function show(key) {
     const d = Store.day(key);
     const rows = [
-      ['Ruh hali', moodName(d)],
-      ['Takvim planları', (Store.data.events[key] ?? []).join('\n') || '—'],
-      ['Yapılacaklar', d.wins.map((w) => `${w.done ? '✓' : '○'} ${w.text}`).join('\n') || '—'],
-      ['Günlüğüm', d.diary || '—'],
+      [t('Ruh hali'), moodName(d)],
+      [t('Takvim planları'), (Store.data.events[key] ?? []).join('\n') || '—'],
+      [t('Yapılacaklar'), d.wins.map((w) => `${w.done ? '✓' : '○'} ${w.text}`).join('\n') || '—'],
+      [t('Günlüğüm'), d.diary || '—'],
     ];
     $('archive-title').textContent = format(key, { day: 'numeric', month: 'long' });
     $('archive-detail').replaceChildren(...rows.flatMap(([title, text]) => {

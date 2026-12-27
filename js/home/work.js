@@ -8,13 +8,13 @@ const Work = (() => {
   const running = () => Store.data.workStart
     ? Math.floor((Date.now() - Math.max(Store.data.workStart, midnight())) / 1000) : 0;
 
-  const format = (s) => `${Math.floor(s / 3600)} sa ${Math.floor((s % 3600) / 60)} dk`;
+  const format = (s) => `${Math.floor(s / 3600)} ${t('sa')} ${Math.floor((s % 3600) / 60)} ${t('dk')}`;
 
   function render() {
     const on = Boolean(Store.data.workStart);
     const total = Math.min(DAY, Store.today().work + running());
-    $('work-total').textContent = format(total) + (on ? ` ${total % 60} sn` : '');
-    $('work-toggle').textContent = on ? 'Durdur ve kaydet' : 'Kronometreyi başlat';
+    $('work-total').textContent = format(total) + (on ? ` ${total % 60} ${t('sn')}` : '');
+    $('work-toggle').textContent = t(on ? 'Durdur ve kaydet' : 'Kronometreyi başlat');
   }
 
   // Geçen süreyi günlere böler (gece yarısını aşan çalışma için).
